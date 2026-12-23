@@ -1,0 +1,40 @@
+{
+  "id": "simple-harvest-5e",
+  "title": "Simple Harvest 5e",
+  "description": "Harvest alchemical parts from dead monsters with a skill check. The DC rises with the rarity of the part, and the parts go straight into the character's inventory. Free, no dependencies.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Andrew"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.0.0",
+          "verified": "6.1.2"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/harvest.css"
+  ],
+  "socket": true,
+  "url": "https://github.com/stormthirst-ctrl/simple-harvest-5e",
+  "manifest": "https://github.com/stormthirst-ctrl/simple-harvest-5e/releases/latest/download/module.json",
+  "download": "https://github.com/stormthirst-ctrl/simple-harvest-5e/releases/latest/download/module.zip",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE"
+}

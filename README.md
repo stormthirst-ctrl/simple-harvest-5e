@@ -1,0 +1,99 @@
+# Simple Harvest 5e
+
+Harvest alchemical parts from dead monsters in **D&D 5e** on Foundry VTT.
+
+- Players target a dead creature, click **Harvest a dead creature** in the token controls and pick a part.
+- The module rolls the check and puts the part straight into their inventory.
+- The rarer the part, the harder the check, and the better the potion it's for.
+- 61 parts built in, and you can set your own for any creature.
+- Free, no dependencies, no other modules required.
+
+## Requirements
+
+- Foundry VTT v13 or v14
+- dnd5e system 5.x or 6.x (the built-in list is based on the 2014 "legacy" rules)
+
+## Installing
+
+In Foundry: **Add-on Modules > Install Module**, paste this manifest URL and click Install:
+
+```
+https://github.com/stormthirst-ctrl/simple-harvest-5e/releases/latest/download/module.json
+```
+
+Then enable **Simple Harvest 5e** in your world.
+
+## Harvesting
+
+1. Target the dead creature (hover over it and press **T**). A GM can select it instead.
+2. In the token controls, click the scissors.
+3. Choose who is harvesting and which part to take, then roll.
+
+**A GM must be logged in**, because players can't change monsters themselves.
+
+| Rarity | DC | Example |
+| --- | --- | --- |
+| Common | 10 | Stirge blood-sac, for a Potion of Healing |
+| Uncommon | 13 | Hell hound fire gland, for a Potion of Fire Resistance |
+| Rare | 16 | Troll marrow, for a Potion of Superior Healing |
+| Very rare | 19 | Hydra heart's blood, for a Potion of Supreme Healing |
+| Legendary | 22 | Adult dragon heart's blood |
+
+| Result | What you get |
+| --- | --- |
+| Beat the DC by 5 or more | Two, if the creature could sensibly have two. Otherwise one |
+| Meet the DC | One |
+| Miss by 4 or less | A damaged part. Two damaged parts of the same kind combine into a good one by themselves |
+| Miss by 5 or more | Ruined |
+
+Each part of a creature can be tried once. A cancelled roll doesn't count.
+
+Giants' nails can also be clipped from a sleeping or unconscious giant.
+
+## For the GM
+
+Open the harvest window on any creature to find two extra buttons:
+
+- **Edit parts** sets what that creature gives. It's saved on the sidebar actor, so it covers every token of it. This is how you add homebrew creatures.
+- **Reset** lets a creature be harvested again.
+
+Parts are written one per line, for example:
+
+```
+Living marrow | rare | Potion of Superior Healing | two
+Troll nose | common | A terrible smell | DC 12
+```
+
+Creatures are recognised by name. If you rename one, the module still knows what it is from the compendium entry it came from.
+
+Humanoids and most undead give nothing. Add them with **Edit parts** if your table wants that.
+
+The module doesn't do brewing. The parts are ordinary loot items, so use whatever crafting rules you like.
+
+## Settings
+
+| Setting | Default |
+| --- | --- |
+| Skill for harvesting | Medicine |
+| DCs by rarity | 10, 13, 16, 19, 22 |
+| Show DCs to players | Off (they always see the rarity) |
+| Minutes per attempt | 0, which leaves the world clock alone |
+
+## For macro users
+
+```js
+const harvest = game.modules.get("simple-harvest-5e").api;
+harvest.openHarvest();                             // same as the button
+harvest.editParts(game.actors.getName("Troll"));   // GM: edit what an actor gives
+harvest.createItems();                             // GM: put every part in an Items folder
+```
+
+## Customising
+
+The built-in list is in `scripts/data.js`. Updating the module replaces your edits, so use **Edit parts** where you can.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+This is an unofficial fan project, not affiliated with or endorsed by Wizards of the Coast. It contains creature names only, with no stat blocks or rules text.

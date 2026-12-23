@@ -1,0 +1,4 @@
+.simple-harvest .sh-part { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+.simple-harvest .sh-part img { width: 36px; height: 36px; border: none; }
+.simple-harvest .sh-done { opacity: 0.5; cursor: default; }
+.simple-harvest textarea { width: 100%; font-family: monospace; }

@@ -1,0 +1,42 @@
+# Publishing a release:
+#   1. Push your changes to GitHub.
+#   2. On GitHub: Releases > Draft a new release > create a tag like v1.0.1 > Publish.
+# This workflow then sets the version and URLs in module.json, builds module.zip,
+# and attaches both to the release. The install link is always:
+#   https://github.com/<you>/<repo>/releases/latest/download/module.json
+
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fill in version and URLs
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          REPO="https://github.com/${GITHUB_REPOSITORY}"
+          jq --arg v "$VERSION" \
+             --arg url "$REPO" \
+             --arg manifest "$REPO/releases/latest/download/module.json" \
+             --arg download "$REPO/releases/download/${GITHUB_REF_NAME}/module.zip" \
+             '.version=$v | .url=$url | .manifest=$manifest | .download=$download' \
+             module.json > module.tmp && mv module.tmp module.json
+
+      - name: Build module.zip
+        run: zip -r module.zip module.json scripts styles README.md CHANGELOG.md LICENSE
+
+      - name: Attach files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
