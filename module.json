@@ -2,7 +2,7 @@
   "id": "simple-harvest-5e",
   "title": "Simple Harvest 5e",
   "description": "Harvest alchemical parts from dead monsters with a skill check. The DC rises with the rarity of the part, and the parts go straight into the character's inventory. Free, no dependencies.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Andrew"

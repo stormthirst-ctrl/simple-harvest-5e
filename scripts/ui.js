@@ -1,7 +1,6 @@
 /** Windows: choosing a part, and the GM's part editor. */
 import { ID, itemData } from "./items.js";
-import { PARTS } from "./data.js";
-import { RARITIES, esc, formatParts, parseParts } from "./rules.js";
+import { RARITIES, allParts, esc, formatParts, parseParts } from "./rules.js";
 import { attempts, baseActor, builtInParts, getParts, harvest, isDead, partDC } from "./harvest.js";
 
 const Dialog = () => foundry.applications.api.DialogV2;
@@ -94,14 +93,14 @@ export async function editParts(actor, token) {
         <code>alive</code> (can be taken from a sleeping creature), <code>DC 15</code>. Write <code>none</code> if this creature gives nothing.</small></p>`,
       buttons: [
         { action: "save", label: "Save", icon: "fa-solid fa-check", default: true, callback: (e, b) => ({ text: b.form.elements.parts.value }) },
-        { action: "default", label: "Use built-in list", icon: "fa-solid fa-rotate-left" },
+        { action: "default", label: "Use standard list", icon: "fa-solid fa-rotate-left" },
         { action: "cancel", label: "Cancel" }
       ],
       rejectClose: false
     });
     if (result === "default") {
       await actor.unsetFlag(ID, "parts");
-      return ui.notifications.info(`${actor.name} uses the built-in list.`);
+      return ui.notifications.info(`${actor.name} uses the standard list.`);
     }
     if (!result?.text && result?.text !== "") return;
     text = result.text;
@@ -113,13 +112,13 @@ export async function editParts(actor, token) {
   }
 }
 
-/** GM: put every built-in part in a sidebar folder, for shops, treasure or handing out by hand. */
+/** GM: put every part on the list in a sidebar folder, for shops, treasure or handing out by hand. */
 export async function createItems() {
   if (!game.user.isGM) return ui.notifications.warn("Only a GM can create the items.");
   const name = "Harvested Parts";
   const folder = game.folders.find(f => f.type === "Item" && f.name === name) ?? await Folder.create({ name, type: "Item" });
   const have = new Set(game.items.filter(i => i.flags?.[ID] && !i.flags[ID].damaged).map(i => i.flags[ID].part.id));
-  const missing = PARTS.filter(p => !have.has(p.id)).map(p => ({ ...itemData(p), folder: folder.id }));
+  const missing = allParts().filter(p => !have.has(p.id)).map(p => ({ ...itemData(p), folder: folder.id }));
   if (missing.length) await Item.create(missing);
   ui.notifications.info(`${missing.length} parts added to the "${name}" folder.`);
 }

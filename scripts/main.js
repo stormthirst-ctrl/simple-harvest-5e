@@ -4,6 +4,7 @@
 import { ID } from "./items.js";
 import { registerSocket, watchDamagedParts } from "./harvest.js";
 import { registerArgon } from "./argon.js";
+import { downloadTemplate, importParts, loadImported, openImport, registerImport } from "./import.js";
 import { createItems, editParts, openHarvest } from "./ui.js";
 
 Hooks.once("init", () => {
@@ -31,13 +32,16 @@ Hooks.once("init", () => {
     hint: "Adds a Harvest panel to the HUD for player characters."
   });
 
+  registerImport();
+
   // For macros:  game.modules.get("simple-harvest-5e").api.openHarvest()
-  game.modules.get(ID).api = { openHarvest, editParts, createItems };
+  game.modules.get(ID).api = { openHarvest, editParts, createItems, openImport, importParts, downloadTemplate };
 });
 
 Hooks.once("setup", registerArgon);
 
 Hooks.once("ready", () => {
+  loadImported();
   registerSocket();
   watchDamagedParts();
 });

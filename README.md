@@ -68,6 +68,35 @@ Living marrow | rare | Potion of Superior Healing | two
 Troll nose | common | A terrible smell | DC 12
 ```
 
+### Importing parts from a file
+
+To add a lot at once, or share a list with another GM, use a JSON file:
+
+1. In the module settings, click **Import from JSON**.
+2. Click **Download template** and fill it in with any text editor. The template explains each field.
+3. Open the same window again, choose your file and click **Import**.
+
+```json
+{
+  "onlyUseTheseParts": false,
+  "parts": [
+    {
+      "name": "Griffon pinion",
+      "creatures": ["Griffon", "Hippogriff"],
+      "rarity": "uncommon",
+      "makes": "Potion of Flying",
+      "two": true
+    }
+  ]
+}
+```
+
+- Your parts are added to the built-in list. A part with the same name as a built-in one replaces it.
+- Set `onlyUseTheseParts` to `true` to switch the built-in list off.
+- If anything in the file is wrong, nothing is imported and the window lists what to fix.
+- Imported parts are saved in the world, so updating the module doesn't touch them. **Remove imported** takes them out again.
+- A list set with **Edit parts** still wins for that creature.
+
 Creatures are recognised by name. If you rename one, the module still knows what it is from the compendium entry it came from.
 
 Humanoids and most undead give nothing. Add them with **Edit parts** if your table wants that.
@@ -91,11 +120,12 @@ const harvest = game.modules.get("simple-harvest-5e").api;
 harvest.openHarvest();                             // same as the button
 harvest.editParts(game.actors.getName("Troll"));   // GM: edit what an actor gives
 harvest.createItems();                             // GM: put every part in an Items folder
+harvest.openImport();                              // GM: the import window
 ```
 
 ## Customising
 
-The built-in list is in `scripts/data.js`. Updating the module replaces your edits, so use **Edit parts** where you can.
+The built-in list is in `scripts/data.js`. Updating the module replaces any edits there, so use **Edit parts** or a JSON file instead.
 
 ## Licence
 
