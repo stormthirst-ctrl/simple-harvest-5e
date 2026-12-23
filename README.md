@@ -50,6 +50,10 @@ Each part of a creature can be tried once. A cancelled roll doesn't count.
 
 Giants' nails can also be clipped from a sleeping or unconscious giant.
 
+### With Argon - Combat HUD
+
+If you use **Argon - Combat HUD (DND5E)**, player characters also get a **Harvest** button in the HUD. It works the same way: target the creature, then click. The character shown in the HUD is chosen for you. Each player can turn it off in the module settings. Argon is optional.
+
 ## For the GM
 
 Open the harvest window on any creature to find two extra buttons:
@@ -77,6 +81,7 @@ The module doesn't do brewing. The parts are ordinary loot items, so use whateve
 | Skill for harvesting | Medicine |
 | DCs by rarity | 10, 13, 16, 19, 22 |
 | Show DCs to players | Off (they always see the rarity) |
+| Harvest button in Argon Combat HUD | On (each player's own choice; only listed if Argon is active) |
 | Minutes per attempt | 0, which leaves the world clock alone |
 
 ## For macro users

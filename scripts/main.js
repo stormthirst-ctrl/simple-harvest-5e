@@ -3,6 +3,7 @@
  */
 import { ID } from "./items.js";
 import { registerSocket, watchDamagedParts } from "./harvest.js";
+import { registerArgon } from "./argon.js";
 import { createItems, editParts, openHarvest } from "./ui.js";
 
 Hooks.once("init", () => {
@@ -24,9 +25,17 @@ Hooks.once("init", () => {
     hint: "Moves the world clock on after each attempt. 0 leaves the clock alone."
   });
 
+  add("argonButton", {
+    name: "Harvest button in Argon Combat HUD", type: Boolean, default: true, scope: "client", requiresReload: true,
+    config: !!game.modules.get("enhancedcombathud")?.active,
+    hint: "Adds a Harvest panel to the HUD for player characters."
+  });
+
   // For macros:  game.modules.get("simple-harvest-5e").api.openHarvest()
   game.modules.get(ID).api = { openHarvest, editParts, createItems };
 });
+
+Hooks.once("setup", registerArgon);
 
 Hooks.once("ready", () => {
   registerSocket();

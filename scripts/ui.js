@@ -6,33 +6,33 @@ import { attempts, baseActor, builtInParts, getParts, harvest, isDead, partDC } 
 
 const Dialog = () => foundry.applications.api.DialogV2;
 
-/** The creature to harvest: the one you target, or for a GM the one selected. */
-function findCreature() {
+/** The creature to harvest: the one you target, or for a GM the one selected (unless that is the harvester). */
+function findCreature(harvester) {
   const targets = [...game.user.targets].map(t => t.document);
   if (targets.length === 1) return targets[0];
   if (targets.length > 1) return void ui.notifications.warn("Target just one creature to harvest.");
   const selected = canvas.tokens?.controlled ?? [];
-  if (game.user.isGM && selected.length === 1) return selected[0].document;
+  if (game.user.isGM && selected.length === 1 && selected[0].actor !== harvester) return selected[0].document;
   ui.notifications.warn("Target the creature you want to harvest first: hover over it and press T.");
 }
 
 /** Characters this user can harvest with, best guess first. */
-function findHarvesters(creature) {
+function findHarvesters(creature, preferred) {
   const selected = (canvas.tokens?.controlled ?? []).map(t => t.actor);
   const mine = game.actors.filter(a => a.type === "character" && (game.user.isGM ? a.hasPlayerOwner : a.isOwner));
-  return [...new Set([...selected, game.user.character, ...mine])]
+  return [...new Set([preferred, ...selected, game.user.character, ...mine])]
     .filter(a => a?.isOwner && a.type === "character" && a !== creature.actor);
 }
 
-export async function openHarvest(token) {
-  const creature = token?.document ?? token ?? findCreature();
+export async function openHarvest(token, { harvester } = {}) {
+  const creature = token?.document ?? token ?? findCreature(harvester);
   if (!creature) return;
   if (!creature.actor) return ui.notifications.warn("That token has no actor.");
   const parts = getParts(creature);
   const isGM = game.user.isGM;
   if (!isGM && !isDead(creature) && !parts.some(p => p.alive)) return ui.notifications.warn("That creature isn't dead yet.");
   if (!parts.length && !isGM) return ui.notifications.info("There's nothing useful to take from this creature.");
-  const harvesters = findHarvesters(creature);
+  const harvesters = findHarvesters(creature, harvester);
   if (!harvesters.length && !isGM) return ui.notifications.warn("You don't have a character to harvest with.");
 
   const tried = attempts(creature);
