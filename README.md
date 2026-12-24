@@ -8,6 +8,15 @@ Harvest alchemical parts from dead monsters in **D&D 5e** on Foundry VTT.
 - 61 parts built in, and you can set your own for any creature.
 - Free, no dependencies, no other modules required.
 
+## Recommended: Loot the Monster
+
+If you want far more to harvest than the built-in list, I recommend buying **Loot the Monster: A Hunter's Guide to Stripping the Dead** by Immersive Adventures. It covers monsters from across the 2014 and 2024 rules, with parts to take from each and items to craft from them.
+
+- [Loot the Monster on Kickstarter](https://www.kickstarter.com/projects/immersiveadventures/loot-the-monster-a-hunters-guide-to-the-monster-manual) (the book's official page)
+- [StoryForge](https://www.storyforgerpg.com), the publisher's site
+
+You can enter parts from your own copy with **Edit parts** or a [JSON file](#importing-parts-from-a-file). This module doesn't include anything from the book and isn't affiliated with its publisher. Please don't share files made from it.
+
 ## Requirements
 
 - Foundry VTT v13 or v14
