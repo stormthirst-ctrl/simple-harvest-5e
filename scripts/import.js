@@ -16,17 +16,19 @@ export const TEMPLATE = {
     makes: "Optional. What it's used for.",
     text: "Optional. A line of description.",
     img: "Optional. Path to a picture.",
-    two: "true if a very good roll gives two.",
+    two: "true if a very good roll gives two. Not used if you set a quantity.",
     alive: "true if it can also be taken from a sleeping or unconscious creature.",
     dc: "Optional. A number, to use instead of the usual DC for its rarity.",
+    quantity: "Optional. How many a success gives: a number, or dice in quotes such as \"1d4\".",
+    price: "Optional. What each one is worth in gp, such as 25 or 0.5. Without it, the rarity sets the price.",
     onlyUseTheseParts: "true switches off the built-in list, so only imported parts are used.",
     example: {
       name: "Griffon pinion", creatures: ["Griffon", "Hippogriff"], rarity: "uncommon", makes: "Potion of Flying",
-      text: "Still catches the wind.", img: "icons/commodities/materials/feather-white.webp", two: true, alive: false, dc: 14
+      text: "Still catches the wind.", img: "icons/commodities/materials/feather-white.webp", two: false, alive: false, dc: 14, quantity: "1d4", price: 20
     }
   },
   onlyUseTheseParts: false,
-  parts: [{ name: "", creatures: [""], rarity: "common", makes: "", text: "", img: "", two: false, alive: false, dc: null }]
+  parts: [{ name: "", creatures: [""], rarity: "common", makes: "", text: "", img: "", two: false, alive: false, dc: null, quantity: null, price: null }]
 };
 
 export function downloadTemplate() {

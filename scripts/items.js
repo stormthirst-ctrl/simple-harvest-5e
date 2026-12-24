@@ -1,12 +1,13 @@
 /** Creating, stacking and combining the harvested items. */
-import { RARITIES, esc } from "./rules.js";
+import { RARITIES, coins, esc, priceOf } from "./rules.js";
 
 export const ID = "simple-harvest-5e";
 
 export function itemData(part, { damaged = false, quantity = 1 } = {}) {
-  const { price, label } = RARITIES[part.rarity];
-  const { id, name, rarity, makes = "", img, text = "", two, alive, dc } = part;
-  const keep = JSON.parse(JSON.stringify({ id, name, rarity, makes, img, text, two, alive, dc }));
+  const { label } = RARITIES[part.rarity];
+  const price = priceOf(part);
+  const { id, name, rarity, makes = "", img, text = "", two, alive, dc, quantity: amount, price: worth } = part;
+  const keep = JSON.parse(JSON.stringify({ id, name, rarity, makes, img, text, two, alive, dc, quantity: amount, price: worth }));
   const description = [
     text && `<p><em>${esc(text)}</em></p>`,
     makes && `<p><strong>Used for:</strong> ${esc(makes)}</p>`,
@@ -23,7 +24,7 @@ export function itemData(part, { damaged = false, quantity = 1 } = {}) {
       rarity,
       quantity,
       weight: { value: 0.5, units: "lb" },
-      price: { value: damaged ? Math.floor(price / 4) : price, denomination: "gp" }
+      price: coins(damaged ? price / 4 : price)
     },
     flags: { [ID]: { part: keep, damaged } }
   };

@@ -67,6 +67,25 @@ export function outcome(total, dc, two) {
   return "ruined";
 }
 
+/** Is this a whole number or a dice roll such as "2d6" or "max(1, floor(2d6 / 4))"? */
+export function isAmount(value) {
+  if (Number.isInteger(value)) return value > 0;
+  const s = String(value ?? "").trim();
+  if (!s || s.length > 60 || s.split("(").length !== s.split(")").length) return false;
+  return /^(\d+d\d+|\d+|floor|ceil|max|min|[-+*/(), ])+$/.test(s) && /[1-9]/.test(s) && !/[-+*/(,]\s*$|^\s*[+*/,)]/.test(s);
+}
+
+/** 15 -> 15 gp, 0.5 -> 5 sp, 0.02 -> 2 cp. Always a whole number of coins. */
+export function coins(gp) {
+  const cp = Math.round(gp * 100);
+  if (cp % 100 === 0) return { value: cp / 100, denomination: "gp" };
+  if (cp % 10 === 0) return { value: cp / 10, denomination: "sp" };
+  return { value: cp, denomination: "cp" };
+}
+
+/** What one of these is worth, in gp. */
+export const priceOf = part => part.price ?? RARITIES[part.rarity].price;
+
 const slug = s => normalise(s).replace(/ /g, "-");
 const DEFAULT_IMG = "icons/commodities/biological/legs-insect-brown.webp";
 const findRarity = text => ORDER.find(r => r.toLowerCase() === String(text).toLowerCase().replace(/[^a-z]/g, ""));
@@ -104,6 +123,9 @@ export function parseImport(text) {
     for (const key of ["two", "alive"]) {
       if (![undefined, null, true, false].includes(entry[key])) problem(`${key} needs to be true or false, without quotes.`);
     }
+    const blank = v => v === undefined || v === null || v === "";
+    if (!blank(entry.quantity) && !isAmount(entry.quantity)) problem('quantity needs to be a whole number or dice, such as 3 or "1d4".');
+    if (!blank(entry.price) && !(typeof entry.price === "number" && entry.price >= 0)) problem("price needs to be a number of gp, such as 15 or 0.5.");
     if (errors.length > before) return;
 
     const known = PARTS.find(p => same(p, { name }));
@@ -114,6 +136,8 @@ export function parseImport(text) {
     if (entry.two) part.two = true;
     if (entry.alive) part.alive = true;
     if (dc) part.dc = dc;
+    if (!blank(entry.quantity)) part.quantity = String(entry.quantity).trim();
+    if (!blank(entry.price)) part.price = entry.price;
     if (parts.some(p => same(p, part))) return problem("is in the file twice. List all its creatures in one entry.");
     parts.push(part);
   });
@@ -123,7 +147,7 @@ export function parseImport(text) {
 
 /**
  * The GM's own list for a creature, one part per line:
- *   Name | rarity | makes | options      (options: two, alive, DC 15)
+ *   Name | rarity | makes | options      (options: two, alive, DC 15, amount 1d4, price 25)
  * A line that just says "none" means the creature gives nothing.
  */
 export function parseParts(text) {
@@ -145,6 +169,11 @@ export function parseParts(text) {
     if (/\balive\b/i.test(options)) part.alive = true;
     const dc = options.match(/\bdc\s*(\d+)/i);
     if (dc && Number(dc[1]) > 0) part.dc = Number(dc[1]);
+    const amount = options.match(/\bamount\s+(.+?)\s*(?=,\s*(?:two|alive|dc|price)\b|$)/i);
+    if (amount && !isAmount(amount[1])) { errors.push(`"${amount[1]}" isn't an amount (${name}). Use a number or dice, such as 1d4.`); continue; }
+    if (amount) part.quantity = amount[1];
+    const price = options.match(/\bprice\s+(\d+(?:\.\d+)?)/i);
+    if (price) part.price = Number(price[1]);
     if (parts.some(p => p.id === part.id)) { errors.push(`${name} is listed twice.`); continue; }
     parts.push(part);
   }
@@ -154,7 +183,8 @@ export function parseParts(text) {
 /** The reverse of parseParts, for filling in the editor. */
 export function formatParts(parts) {
   return parts.map(p => {
-    const options = [p.two && "two", p.alive && "alive", p.dc && `DC ${p.dc}`].filter(Boolean).join(", ");
+    const options = [p.two && "two", p.alive && "alive", p.dc && `DC ${p.dc}`,
+      p.quantity && `amount ${p.quantity}`, p.price !== undefined && `price ${p.price}`].filter(Boolean).join(", ");
     return [p.name, RARITIES[p.rarity].label, p.makes, options].join(" | ").replace(/[\s|]+$/, "");
   }).join("\n");
 }

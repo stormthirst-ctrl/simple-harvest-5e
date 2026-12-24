@@ -41,8 +41,8 @@ Then enable **Simple Harvest 5e** in your world.
 
 | Result | What you get |
 | --- | --- |
-| Beat the DC by 5 or more | Two, if the creature could sensibly have two. Otherwise one |
-| Meet the DC | One |
+| Beat the DC by 5 or more | Two, if the creature could sensibly have two. Otherwise the same as meeting the DC |
+| Meet the DC | One, or the part's own quantity if it has one |
 | Miss by 4 or less | A damaged part. Two damaged parts of the same kind combine into a good one by themselves |
 | Miss by 5 or more | Ruined |
 
@@ -65,7 +65,7 @@ Parts are written one per line, for example:
 
 ```
 Living marrow | rare | Potion of Superior Healing | two
-Troll nose | common | A terrible smell | DC 12
+Troll nose | common | A terrible smell | DC 12, amount 1d4, price 2
 ```
 
 ### Importing parts from a file
@@ -85,13 +85,16 @@ To add a lot at once, or share a list with another GM, use a JSON file:
       "creatures": ["Griffon", "Hippogriff"],
       "rarity": "uncommon",
       "makes": "Potion of Flying",
-      "two": true
+      "quantity": "1d4",
+      "price": 20
     }
   ]
 }
 ```
 
 - Your parts are added to the built-in list. A part with the same name as a built-in one replaces it.
+- `quantity` is how many a success gives: a number, or dice in quotes. Without it, a success gives one, or two if `"two": true` and the roll beats the DC by 5.
+- `price` is what each one is worth in gp. Without it, the rarity sets the price.
 - Set `onlyUseTheseParts` to `true` to switch the built-in list off.
 - If anything in the file is wrong, nothing is imported and the window lists what to fix.
 - Imported parts are saved in the world, so updating the module doesn't touch them. **Remove imported** takes them out again.

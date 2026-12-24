@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2
+- Parts can have their own quantity (a number or dice, such as `1d4`) and price. Set them in an import file or with **Edit parts**.
+- Nothing changes for the built-in parts, or for files you've already imported.
+
 ## 1.1
 - Import your own parts and creatures from a JSON file, from the module settings. You can download a blank template to fill in.
 

@@ -63,16 +63,16 @@ async function finish({ tokenUuid, actorUuid, partId, total }, user) {
     return { ok: true, message: "" };
   }
 
-  const result = outcome(total, partDC(part), part.two);
+  const result = outcome(total, partDC(part), part.two && !part.quantity);
   await token.update({ [`flags.${ID}.attempts.${partId}`]: { state: "done", user: user.id } });
-  if (result === "two") await addPart(actor, part, { quantity: 2 });
-  else if (result === "one") await addPart(actor, part);
+  const got = result === "two" ? 2 : result === "one" ? await rollAmount(part) : 0;
+  if (got) await addPart(actor, part, { quantity: got });
   else if (result === "damaged") await addPart(actor, part, { damaged: true });
 
   const what = `<strong>${esc(part.name)}</strong>`;
   const text = {
     two: `${esc(actor.name)} makes a perfect job of it: 2 × ${what}.`,
-    one: `${esc(actor.name)} harvests 1 × ${what}.`,
+    one: `${esc(actor.name)} harvests ${got} × ${what}${/d/.test(part.quantity ?? "") ? ` (${esc(part.quantity)})` : ""}.`,
     damaged: `${esc(actor.name)} gets the ${what} out, but damages it. Two damaged ones make one good one.`,
     ruined: `The ${what} is ruined.`
   }[result];
@@ -80,6 +80,18 @@ async function finish({ tokenUuid, actorUuid, partId, total }, user) {
   const minutes = Number(setting("minutes")) || 0;
   if (minutes > 0) await game.time.advance(minutes * 60);
   return { ok: true, message: "" };
+}
+
+/** How many a success gives: one, unless the part has its own amount. Never less than one. */
+async function rollAmount(part) {
+  if (!part.quantity) return 1;
+  try {
+    const roll = await new Roll(String(part.quantity)).evaluate();
+    return Math.max(1, Math.floor(roll.total) || 1);
+  } catch (err) {
+    console.error(`${ID} | "${part.quantity}" couldn't be rolled for ${part.name}`, err);
+    return 1;
+  }
 }
 
 async function lookUp({ tokenUuid, actorUuid, partId }, user) {

@@ -90,7 +90,7 @@ export async function editParts(actor, token) {
       content: `<p>One part per line: <code>Name | rarity | what it makes | options</code></p>
         <textarea name="parts" rows="7">${esc(text)}</textarea>
         <p><small>Rarities: common, uncommon, rare, very rare, legendary. Options: <code>two</code> (a very good roll gives two),
-        <code>alive</code> (can be taken from a sleeping creature), <code>DC 15</code>. Write <code>none</code> if this creature gives nothing.</small></p>`,
+        <code>alive</code> (can be taken from a sleeping creature), <code>DC 15</code>, <code>amount 1d4</code> (how many a success gives), <code>price 25</code> (gp each). Write <code>none</code> if this creature gives nothing.</small></p>`,
       buttons: [
         { action: "save", label: "Save", icon: "fa-solid fa-check", default: true, callback: (e, b) => ({ text: b.form.elements.parts.value }) },
         { action: "default", label: "Use standard list", icon: "fa-solid fa-rotate-left" },
