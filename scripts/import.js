@@ -65,6 +65,7 @@ export async function openImport() {
       classes: ["simple-harvest"],
       position: { width: 560 },
       content: `<p>Add your own parts and creatures from a JSON file. Download the template to see how to lay it out.</p>
+        <p><small>You're welcome to use <a href="https://www.kickstarter.com/projects/immersiveadventures/loot-the-monster-a-hunters-guide-to-the-monster-manual" target="_blank" rel="noopener"><em>Loot the Monster: A Hunter's Guide to the Monster Manual</em></a> as a reference, but the copyright owners ask that their copyright be respected. Please don't share the book or files made from it.</small></p>
         ${problems}
         <div class="form-group"><label>JSON file</label><input type="file" name="file" accept=".json,application/json"></div>
         ${have ? `<div class="form-group"><label>You've already imported ${label(have)}</label><select name="mode">

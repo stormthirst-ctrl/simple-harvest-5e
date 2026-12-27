@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Corrected the title of *Loot the Monster: A Hunter's Guide to the Monster Manual*.
+- Added a note to the README, module description and import window asking that the book's copyright be respected.
+
 ## 1.2
 - Parts can have their own quantity (a number or dice, such as `1d4`) and price. Set them in an import file or with **Edit parts**.
 - Nothing changes for the built-in parts, or for files you've already imported.
