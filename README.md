@@ -126,6 +126,16 @@ The module doesn't do brewing. The parts are ordinary loot items, so use whateve
 | Show DCs to players | Off (they always see the rarity) |
 | Harvest button in Argon Combat HUD | On (each player's own choice; only listed if Argon is active) |
 | Minutes per attempt | 0, which leaves the world clock alone |
+| Remove the creature's token | Never. Can be after the first attempt, or once every part has been tried |
+
+### Removing the token
+
+With **Remove the creature's token** on, a dead creature is deleted from the map after harvesting, whether or not the check succeeds.
+
+- **After the first attempt** means the creature's other parts can't be harvested. Choose **Once every part has been tried** to allow them all.
+- Anything the creature is still carrying goes with the token, so loot it first.
+- A cancelled roll doesn't count, and living creatures are never removed.
+- If another player is still rolling for a part, the token stays until they finish.
 
 ## For macro users
 

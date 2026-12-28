@@ -60,6 +60,7 @@ async function finish({ tokenUuid, actorUuid, partId, total }, user) {
   if (current?.state !== "rolling" || current.user !== user.id) return { ok: false, message: "That harvest is no longer in progress." };
   if (!Number.isFinite(total)) { // the roll was cancelled
     await token.update({ [`flags.${ID}.attempts.${partId}`]: { state: "open", user: user.id } });
+    await removeIfHarvested(token);
     return { ok: true, message: "" };
   }
 
@@ -77,9 +78,26 @@ async function finish({ tokenUuid, actorUuid, partId, total }, user) {
     ruined: `The ${what} is ruined.`
   }[result];
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${text}</p>` });
+  await removeIfHarvested(token);
   const minutes = Number(setting("minutes")) || 0;
   if (minutes > 0) await game.time.advance(minutes * 60);
   return { ok: true, message: "" };
+}
+
+/**
+ * Take the creature off the map, if the GM's setting says so. Living creatures stay,
+ * and so does a creature someone else is still rolling for, until they finish.
+ */
+async function removeIfHarvested(token) {
+  const when = setting("removeToken");
+  if (when === "never" || !isDead(token)) return;
+  const tried = attempts(token);
+  const states = Object.values(tried);
+  if (states.some(a => a.state === "rolling" && game.users.get(a.user)?.active)) return;
+  const harvested = when === "all"
+    ? getParts(token).every(p => tried[p.id]?.state === "done")
+    : states.some(a => a.state === "done");
+  if (harvested) await token.delete();
 }
 
 /** How many a success gives: one, unless the part has its own amount. Never less than one. */

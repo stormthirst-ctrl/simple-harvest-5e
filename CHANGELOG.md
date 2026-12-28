@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3
+- New setting, **Remove the creature's token**: take a dead creature off the map after the first harvest attempt, or once every part has been tried. It's off by default.
+
 ## 1.2.1
 - Corrected the title of *Loot the Monster: A Hunter's Guide to the Monster Manual*.
 - Added a note to the README, module description and import window asking that the book's copyright be respected.

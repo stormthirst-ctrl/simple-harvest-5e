@@ -25,6 +25,15 @@ Hooks.once("init", () => {
     name: "Minutes per attempt", type: Number, default: 0,
     hint: "Moves the world clock on after each attempt. 0 leaves the clock alone."
   });
+  add("removeToken", {
+    name: "Remove the creature's token", type: String, default: "never",
+    choices: {
+      never: "Never",
+      first: "After the first attempt",
+      all: "Once every part has been tried"
+    },
+    hint: "Deletes a dead creature's token from the map after harvesting, whether or not the check succeeds. Anything the creature is still carrying goes with it. Living creatures are never removed."
+  });
 
   add("argonButton", {
     name: "Harvest button in Argon Combat HUD", type: Boolean, default: true, scope: "client", requiresReload: true,
