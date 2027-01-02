@@ -2,7 +2,7 @@
   "id": "simple-harvest-5e",
   "title": "Simple Harvest 5e",
   "description": "Harvest alchemical parts from dead monsters with a skill check. The DC rises with the rarity of the part, and the parts go straight into the character's inventory. Free, no dependencies. You're welcome to use Loot the Monster: A Hunter's Guide to the Monster Manual as a reference, but the copyright owners ask that their copyright be respected.",
-  "version": "1.4",
+  "version": "1.5",
   "authors": [
     {
       "name": "Andrew"
