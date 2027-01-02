@@ -2,3 +2,7 @@
 .simple-harvest .sh-part img { width: 36px; height: 36px; border: none; }
 .simple-harvest .sh-done { opacity: 0.5; cursor: default; }
 .simple-harvest textarea { width: 100%; font-family: monospace; }
+.sh-pick {
+  position: fixed; left: 50%; top: 15%; z-index: 10000; pointer-events: none;
+  padding: 4px 8px; border-radius: 4px; background: rgb(0 0 0 / 75%); color: #fff; font-size: 14px;
+}
