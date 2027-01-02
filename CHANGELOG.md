@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4
+- You no longer need a target first. Click **Harvest**, in the token controls or Argon Combat HUD, then click the creature. Right-click or Escape cancels.
+- If your current target can't be harvested, such as a living creature, you can click another one straight away.
+
 ## 1.3
 - New setting, **Remove the creature's token**: take a dead creature off the map after the first harvest attempt, or once every part has been tried. It's off by default.
 

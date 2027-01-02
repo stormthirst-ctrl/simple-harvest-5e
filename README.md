@@ -2,7 +2,7 @@
 
 Harvest alchemical parts from dead monsters in **D&D 5e** on Foundry VTT.
 
-- Players target a dead creature, click **Harvest a dead creature** in the token controls and pick a part.
+- Players click **Harvest a dead creature** in the token controls, click the creature and pick a part.
 - The module rolls the check and puts the part straight into their inventory.
 - The rarer the part, the harder the check, and the better the potion it's for.
 - 61 parts built in, and you can set your own for any creature.
@@ -36,9 +36,11 @@ Then enable **Simple Harvest 5e** in your world.
 
 ## Harvesting
 
-1. Target the dead creature (hover over it and press **T**). A GM can select it instead.
-2. In the token controls, click the scissors.
+1. In the token controls, click the scissors.
+2. Click the dead creature. Right-click or press **Escape** to cancel.
 3. Choose who is harvesting and which part to take, then roll.
+
+If you already have the creature targeted, step 2 is skipped. A GM can also select it instead.
 
 **A GM must be logged in**, because players can't change monsters themselves.
 
@@ -63,7 +65,7 @@ Giants' nails can also be clipped from a sleeping or unconscious giant.
 
 ### With Argon - Combat HUD
 
-If you use **Argon - Combat HUD (DND5E)**, player characters also get a **Harvest** button in the HUD. It works the same way: target the creature, then click. The character shown in the HUD is chosen for you. Each player can turn it off in the module settings. Argon is optional.
+If you use **Argon - Combat HUD (DND5E)**, player characters also get a **Harvest** button in the HUD. It works the same way: click it, then click the creature. The character shown in the HUD is chosen for you. Each player can turn it off in the module settings. Argon is optional.
 
 ## For the GM
 

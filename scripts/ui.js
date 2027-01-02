@@ -2,17 +2,37 @@
 import { ID, itemData } from "./items.js";
 import { RARITIES, allParts, esc, formatParts, parseParts } from "./rules.js";
 import { attempts, baseActor, builtInParts, getParts, harvest, isDead, partDC } from "./harvest.js";
+import { cancelPick, pickCreature } from "./pick.js";
 
 const Dialog = () => foundry.applications.api.DialogV2;
 
-/** The creature to harvest: the one you target, or for a GM the one selected (unless that is the harvester). */
+/** The creature already chosen: the one you target, or for a GM the one selected (unless that is the harvester). */
 function findCreature(harvester) {
   const targets = [...game.user.targets].map(t => t.document);
-  if (targets.length === 1) return targets[0];
-  if (targets.length > 1) return void ui.notifications.warn("Target just one creature to harvest.");
+  if (targets.length) return targets.length === 1 ? targets[0] : null;
   const selected = canvas.tokens?.controlled ?? [];
   if (game.user.isGM && selected.length === 1 && selected[0].actor !== harvester) return selected[0].document;
-  ui.notifications.warn("Target the creature you want to harvest first: hover over it and press T.");
+  return null;
+}
+
+/** Whether this user can harvest the creature. Says why if not. */
+function canHarvest(creature) {
+  const no = message => { ui.notifications.warn(message); return false; };
+  if (!creature.actor) return no("That token has no actor.");
+  if (game.user.isGM) return true;
+  const parts = getParts(creature);
+  if (!isDead(creature) && !parts.some(p => p.alive)) return no("That creature isn't dead yet.");
+  if (!parts.length) return no("There's nothing useful to take from this creature.");
+  return true;
+}
+
+/** Use the creature already chosen if it can be harvested, otherwise let the user click one. */
+async function chooseCreature(harvester) {
+  await cancelPick(); // clicking Harvest again starts over
+  const chosen = findCreature(harvester);
+  if (chosen && canHarvest(chosen)) return chosen;
+  if (!canvas.ready) return void ui.notifications.warn("Open a scene with the creature you want to harvest.");
+  return pickCreature("Click the creature to harvest. Right-click to cancel.", canHarvest);
 }
 
 /** Characters this user can harvest with, best guess first. */
@@ -24,13 +44,11 @@ function findHarvesters(creature, preferred) {
 }
 
 export async function openHarvest(token, { harvester } = {}) {
-  const creature = token?.document ?? token ?? findCreature(harvester);
-  if (!creature) return;
-  if (!creature.actor) return ui.notifications.warn("That token has no actor.");
+  const given = token?.document ?? token;
+  const creature = given ?? await chooseCreature(harvester);
+  if (!creature || (given && !canHarvest(given))) return;
   const parts = getParts(creature);
   const isGM = game.user.isGM;
-  if (!isGM && !isDead(creature) && !parts.some(p => p.alive)) return ui.notifications.warn("That creature isn't dead yet.");
-  if (!parts.length && !isGM) return ui.notifications.info("There's nothing useful to take from this creature.");
   const harvesters = findHarvesters(creature, harvester);
   if (!harvesters.length && !isGM) return ui.notifications.warn("You don't have a character to harvest with.");
 
